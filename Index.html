@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#120826;color:#fff;font-family:monospace;text-align:center}
+#app{max-width:500px;margin:auto;height:100dvh;position:relative;overflow:hidden;background:linear-gradient(#2a0a5e,#120826)}
+#top{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(0,0,0,.65);display:flex;justify-content:space-around;padding:10px;font-weight:bold;font-size:13px}
+.page{display:none;height:100%;overflow-y:auto;padding:52px 10px 100px}.active{display:block}
+.power{font-size:32px;color:#ffeb3b;text-shadow:2px 2px #b71c1c;font-weight:bold;margin:8px}
+.big{font-size:105px;line-height:1.15;filter:drop-shadow(0 0 20px gold)}
+.btn{width:94%;padding:16px;margin:7px;border-radius:14px;border:3px solid #8d6e00;background:linear-gradient(#ffe082,#ffb300);font-weight:bold;font-size:16px}
+.blue{background:linear-gradient(#4fc3f7,#0277bd);color:#fff;border:none}
+.card{background:rgba(255,248,225,.95);color:#222;border-radius:12px;padding:12px;margin:9px 0;text-align:left}
+.dark{background:rgba(0,0,0,.45);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.slot{background:linear-gradient(#ffecb3,#ff8f00);color:#222;border:3px solid gold;border-radius:12px;padding:10px 2px;font-size:27px}
+.slot small{display:block;font-size:9px;font-weight:bold}
+.bar{height:17px;background:#444;border-radius:9px;overflow:hidden;margin:8px 0}.fill{height:100%;background:#00e676}
+.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{flex:1;padding:12px 3px;font-weight:bold;border-radius:10px;min-width:90px}
+.cards{display:flex;gap:7px;overflow-x:auto;padding:8px}.fcard{min-width:84px;background:#fff8e1;color:#222;border:3px solid gold;border-radius:11px;padding:8px}.fcard b{font-size:44px;display:block}
+#nav{position:absolute;bottom:0;left:0;right:0;height:84px;background:#1b0f2e;display:flex;overflow-x:auto;z-index:20}
+#nav button{flex:1;min-width:74px;background:none;border:none;color:#ffe082;font-weight:bold;font-size:11px}
+#nav span{display:block;font-size:25px}
+canvas{width:100%;height:430px;background:radial-gradient(circle at 50% 35%,#ce93d8,#6a1b9a 45%,#1a0533 78%)}
+.elem{display:flex;justify-content:center;gap:20px;padding:12px}.elem button{width:70px;height:70px;border-radius:50%;font-size:33px;border:4px solid #555}.elem .on{border-color:gold;box-shadow:0 0 22px gold}
+.wheel{width:280px;height:280px;margin:14px auto;border-radius:50%;border:18px solid #d4a017;background:conic-gradient(#ff9800,#7b1fa2,#ff9800,#7b1fa2);display:flex;align-items:center;justify-content:center;font-size:68px}
+</style></head><body><div id="app">
+<div id="top"><span>💚 9999</span><span>💎 99999</span><span>🪙 <span id="gold"></span></span><span>VIP 15</span></div>
+
+<!-- BATTLE -->
+<div id="battle" class="page active">
+<div class="power">👊 <span class="pow"></span></div>
+<canvas id="g" width="500" height="500"></canvas>
+<div class="card">👧 Lv.<span id="lv"></span> R4 S2 &nbsp; Stage <span id="stage"></span><br>Quest: Reach Character Lv.<span id="nextLv"></span><br>Challenge team dungeons to gain lots of EXP</div>
+<button class="btn" onclick="skill()">🔥 Demon Cyclone Slash</button>
+<button class="btn" onclick="reward()">🎁 Claim All Reward</button>
+</div>
+
+<!-- CHARACTER / REBIRTH -->
+<div id="character" class="page">
+<div class="power">👊 <span class="pow"></span></div>
+<div class="big">🧑‍🎤</div><div>Psionic 6370 | Divine Beast Amulet | Hexagram Dragon</div>
+<div class="grid" id="gearGrid"></div>
+<button class="btn" onclick="up('Spiritgear / Armor / Wings / Collection')">Upgrade Character</button>
+<h3>💎 Rebirth - War Soul</h3><div class="big">👑</div>
+<div>Warrior Rebirth <span id="reb"></span> Stage 2<br>Next: Armor Dark Prayer (SS Outfit)</div>
+<div class="card">✅ Activate Red 1-Star Giant Set 8/8<br>✅ Reach Total Gem Lv.200<br>✅ Clear Stage 420</div>
+<button class="btn" onclick="rebirth()">🔥 REBIRTH FREE</button>
+<h3>Achievement Valiant 4 Stage</h3>
+<div class="card">Become VIP6 6/6<br>Activate 9 Fire Familiars 9/9<br>Activate 8 Ice Familiars 8/8<br>Activate 7 Thunder Familiars 7/7</div>
+<button class="btn blue" onclick="reward()">Claim Achievement 💎2000</button>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="page">
+<div class="tabs"><button onclick="sub('skillMain')">Skills</button><button onclick="sub('antique')">Antique</button><button onclick="sub('emblem')">Emblem</button><button onclick="sub('insc')">Inscriptions</button></div>
+<div id="skillMain"><div class="power">👊 5837.58K</div><div style="font-size:56px">🟣 🔥 🌀 💜 ⚔️</div>
+<div class="card"><b>Demon Cyclone Slash Lv.<span id="skillLv"></span></b><br>Hits up to 10 targets for 110% Skill DMG + Ice bonus DMG.</div>
+<button class="btn blue" onclick="upSkill()">Upgrade</button><button class="btn" onclick="upSkill(10)">One-Tap Upgrade x10</button></div>
+<div id="antique" style="display:none"><div class="power">👊 15.562M</div><div class="big">📖</div>
+<div class="card"><b>Worldly Appraiser</b><br>Skill Damage +<span id="skillDmg">10</span>%<br>Experience 5225/12000</div>
+<div class="grid" id="antiqueGrid"></div><button class="btn" onclick="up('Antique')">Upgrade Antique</button></div>
+<div id="emblem" style="display:none"><div class="power">👊 1200K</div><div class="big">🦌</div>
+<div class="card dark" style="text-align:center">Azure Deer Wood Emblem Floor 3<br>ATK 36000 PEN 12000 DEF 12000 HP 600000</div>
+<div class="grid"><div class="slot">🦌<small>S Azure Deer</small></div><div class="slot">🐻<small>SS Rock Bear</small></div><div class="slot">🦁<small>SS Golden Lion</small></div><div class="slot">🦅<small>SSS Frost Eagle</small></div><div class="slot">🐲<small>SSS Dragon</small></div></div>
+<button class="btn" onclick="up('Emblem Fuse All')">✨ Fuse All</button></div>
+<div id="insc" style="display:none"><div class="power">👊 21.043M</div><div class="wheel">⚔️</div>
+<div class="card dark">PvP Essential<br>EXP Rate <span id="expRate">18.04</span>%<br>Sun Inscription UNLOCKED<br>Moon Inscription UNLOCKED</div>
+<button class="btn" onclick="up('Inscription Replace')">Replace Inscription</button></div>
+</div>
+
+<!-- FAMILIAR -->
+<div id="familiar" class="page">
+<div class="elem"><button id="e-fire" class="on" onclick="setElem('fire')">🔥</button><button id="e-ice" onclick="setElem('ice')">🌊</button><button id="e-thunder" onclick="setElem('thunder')">⚡</button></div>
+<div class="tabs"><button onclick="famTab('famMain')">Familiar</button><button onclick="famTab('relic')">Sacred Relic</button><button onclick="famTab('totem')">Totem</button><button onclick="famTab('assist')">SSS Assist</button></div>
+<div id="famMain"><div id="elemLv">175 Flame Level<br>☠️ Bond 📖 Biography 👑 Divinity ✅ Deployed</div>
+<div class="big" id="famEmoji">👩🏻‍🦱</div><div class="power">👊 <span id="famPow">14.375M</span></div>
+<h3>SSS <span id="famName">Amaterasu</span> ⭐<span id="famStar">4</span></h3>
+<button class="btn" onclick="starUp()">⭐ Star Up FREE</button><div class="cards" id="famCards"></div></div>
+<div id="relic" style="display:none"><div class="power">👊 <span id="relicPow">1800K</span></div><div class="big" id="relicEmoji">👩🏻‍🦱</div>
+<div style="font-size:48px">🔓 👘⭐2 🩰⭐3 🎀⭐1</div>
+<div class="card"><b id="relicName">Boundless Pure Fire</b><br><span id="relicDesc"></span><br><b style="color:green">✅ UNLOCKED</b></div>
+<button class="btn" onclick="up('Sacred Relic 5 Star')">Raise All Relics to 5 Stars</button></div>
+<div id="totem" style="display:none"><div class="power">👊 <span id="totemPow">212.5K</span></div><div class="big" id="totemEmoji">🦅</div>
+<h3 id="totemName">Crimson Flame Divine Bird</h3><div class="grid" id="totemSlots"></div>
+<button class="btn" onclick="up('Totem I-VIII')">Upgrade Totem</button></div>
+<div id="assist" style="display:none">
+<div class="card" style="background:linear-gradient(#7f0000,#ff6f00);color:#fff"><div style="font-size:70px">🔥👸</div><b>SSS Lv.136 Amaterasu 52.662M</b><br>Flame 895 Soul Burn<div class="bar"><div class="fill" style="width:37%"></div></div><button class="btn" onclick="up('Amaterasu Cultivate')">Cultivate FREE</button></div>
+<div class="card" style="background:linear-gradient(#0d47a1,#7b1fa2);color:#fff"><div style="font-size:70px">🌙🤴</div><b>SSS Tsukuyomi 31.904M</b><br>Ice 585 Shark Spirit<button class="btn" onclick="up('Tsukuyomi Cultivate')">Cultivate FREE</button></div>
+<div class="card" style="background:linear-gradient(#4a148c,#e91e63);color:#fff"><div style="font-size:70px">🕷️👸</div><b>SSS Jorogumo 20.832M</b><br>Thunder 295 Heavenly Sword Array<br>Star Up <span id="joroStar">21</span>/80<button class="btn" onclick="up('Jorogumo Star Up')">Star Up FREE</button></div>
+</div></div>
+
+<!-- FORGE / BAG / DEVOUR -->
+<div id="forge" class="page">
+<div class="tabs"><button onclick="forgeTab('refine')">Refine</button><button onclick="forgeTab('gems')">Gems</button><button onclick="forgeTab('bag')">Bag</button><button onclick="forgeTab('devour')">Devour</button></div>
+<div id="refine"><div class="power">👊 23.383M</div><div>Refinement Master 11 | Divine Refiner 0 | Enhancement Master 18</div>
+<div class="grid" id="refineGrid"></div>
+<div class="card">ATK <span id="atk"></span> PEN 103759 DEF 106839 HP 5551159</div>
+<button class="btn" onclick="up('One-Tap Refine')">One-Tap Refine</button>
+<button class="btn" onclick="up('One-Tap Enhance Lv.185')">One-Tap Enhance</button>
+<button class="btn" onclick="up('Reforge')">Reforge ATK 1.68% Crit 3366</button></div>
+<div id="gems" style="display:none"><div class="power">👊 15.54M</div><div>🪽 43 Gem Master 432/440</div><div class="wheel" style="font-size:40px">🔴 🟠 🔵 🟣</div>
+<button class="btn" onclick="up('Gem One-Tap Socket')">One-Tap Socket</button>
+<h3>Synthesis</h3>
+<button class="btn blue" onclick="up('Assault Gem')">Assault / Fortify / Strike Gem</button>
+<button class="btn blue" onclick="up('Armor Pierce / Noble Gem')">Armor Pierce / Noble Gem</button>
+<button class="btn blue" onclick="up('Specter / Zodiac Soul Gear')">Specter / Zodiac Soul Gear</button>
+<button class="btn blue" onclick="up('Dragon Power')">Dragon Power / Golden Body Qi</button></div>
+<div id="bag" style="display:none"><h2>🎒 Bag Items / Shards</h2><div class="grid" id="bagGrid"></div>
+<button class="btn" onclick="up('Open All SS Shards')">Buka Semua Shard SS</button></div>
+<div id="devour" style="display:none"><div class="power">👊 319.704K</div><div>Lv.154 Divine-Forged Golem</div>
+<div class="big">🤖⚙️</div><div>Lv.500 Form Evolution</div>
+<div class="bar"><div class="fill" style="width:56%"></div></div><div>1606/2853 PEN 13321 DEF 13321</div>
+<div class="grid" id="devourGrid"></div>
+<button class="btn" onclick="up('One-Tap Devour')">One-Tap Devour</button>
+<button class="btn" onclick="up('Golem Form Evolution')">Form Evolution</button></div>
+</div>
+
+<!-- CREATION / ZODIAC / SUMMON / GUILD -->
+<div id="more" class="page">
+<div class="power">👊 6375.9K</div><div class="big">🎭🔥</div><h3>Creation Tier 7 - Forge Fate</h3>
+<div>🌌 Firmament 🌿 Vitality 🌊 Tideflow 🔥 Emberfire 🪨 Earthrock</div>
+<button class="btn" onclick="up('Forge Fate')">Forge Fate</button>
+<h3>Gear Spirit</h3><div class="big">🐺</div><div>Frostlight Direwolf Lv.<span id="wolf">0</span><br>ATK 90000 PEN 30000 DEF 30000 HP 1500000</div>
+<button class="btn" onclick="wolfUp()">Activate Direwolf FREE</button>
+<h3>12 Zodiac - Aries</h3><div class="big">♈👸</div>
+<div class="card"><b>Absolute Zero Lv.1</b><br>10% chance, 10000 bonus damage, ATK +10% for 5 sec</div>
+<button class="btn" onclick="up('Zodiac Transform')">Transform Zodiac</button>
+<h3>🔮 Summon / Guild</h3><div class="big">😈</div>
+<button class="btn" onclick="summon()">🎰 SUMMON x10 FREE SSS</button>
+<button class="btn" onclick="up('Guild Co-op Raid')">🏰 Guild Co-op Raid</button>
+<div id="summonLog"></div>
+<input id="code" placeholder="Redeem: PRIVATE999" style="padding:14px;width:90%">
+<button class="btn blue" onclick="redeem()">REDEEM</button>
+</div>
+
+<div id="nav">
+<button onclick="show('battle')"><span>⚔️</span>Battle</button>
+<button onclick="show('character')"><span>🧑</span>Hero</button>
+<button onclick="show('skills')"><span>💚</span>Skills</button>
+<button onclick="show('familiar')"><span>🐲</span>Familiar</button>
+<button onclick="show('forge')"><span>⚒️</span>Forge</button>
+<button onclick="show('more')"><span>🔮</span>More</button>
+</div>
+</div>
+
+<script>
+let S=JSON.parse(localStorage.getItem('slayerFULL')||'null')||{gold:1995420,lv:421,stage:964,power:585409000,reb:4,skill:321,atk:311280,wolf:0,star:4};
+let enemy={hp:9999999,max:9999999,x:620},frame=0,damages=[],slash=0,cur='fire';
+const DATA={
+fire:{emoji:'👩🏻‍🦱',name:'Amaterasu',pow:'14.375M',star:4,lv:'175 Flame Level',relicPow:'1800K',relicName:'Boundless Pure Fire',relicDesc:'Fire combo skill: 15% chance +2% Crit Rate for 5 sec',totem:'🦅',totemName:'Crimson Flame Divine Bird',totemPow:'212.5K',cards:['👩🏻‍🦱','👱‍♂️','🧝','🧑‍🎤','👩‍🦰']},
+ice:{emoji:'🧑‍🦳',name:'Tsukuyomi',pow:'3000K',star:1,lv:'40 Ice Level',relicPow:'1800K',relicName:'Azure Wave',relicDesc:'Ice combo skill: 15% chance +2% Crit DMG for 5 sec',totem:'🐴',totemName:'Blue-Sea Seahorse',totemPow:'225K',cards:['🧑‍🦳','👩‍🦳','👨‍🦰','👩‍🦱','👦']},
+thunder:{emoji:'👩‍🎤',name:'Thunder Girl',pow:'1200K',star:1,lv:'40 Thunder Level',relicPow:'1200K',relicName:'Rainbow Sunpiercer',relicDesc:'Thunder combo skill: 15% chance +2% Crit Rate for 5 sec',totem:'🐆',totemName:'Thunder-Split Shadow Panther',totemPow:'172.5K',cards:['👩‍🎤','👩‍🦳','👩🏻','🧑‍🦳','👦']}};
+const ITEMS=[['⚙️','Golden Gear'],['🐲','Giant Dragon'],['⭐','Six-Wing'],['🦅','Frost Eagle'],['🔴','Rune'],['🕷️','Jorogumo Soul'],['🌙','Tsukuyomi Soul'],['☀️','Amaterasu Soul'],['🔮','Contract'],['💠','Temple Gem'],['🌍','Heart Gaia'],['💧','Tear Azure'],['⚡','Thunder Stone'],['🌹','Rose Petal'],['🦁','Lion King']];
+bagGrid.innerHTML=ITEMS.map(i=>`<div class="slot">${i[0]}<small>${i[1]}</small></div>`).join('');
+gearGrid.innerHTML=['🗡️ Weapon 5★','⛑️ Helm 10T','🛡️ Armor 5★','🧤 Gloves 10T','💎 Gem 5★','🪽 Wings 10T','👢 Boots 5★','💍 Ring','📿 Necklace','➕ Add'].map(x=>`<div class="slot">${x.split(' ')[0]}<small>${x}</small></div>`).join('');
+antiqueGrid.innerHTML=[['🏺','Cosmo Chalice'],['🪨','Blessing Stone'],['🌙','Silver Moon'],['👁️','Soul Steal Eye'],['👛','Three Saints'],['🧪','Treasure Pouch'],['🐪','Desert Camel'],['🐺','Ancient Beast'],['📖','Appraiser'],['🔮','Relic']].map(a=>`<div class="slot">${a[0]}<small>${a[1]}</small></div>`).join('');
+refineGrid.innerHTML=Array(15).fill(0).map((_,i)=>`<div class="slot">${['🗡️','👑','💎','💍','🛡️','🔮','🟠','🔴','🧤','👢','🟣','🟡','👑','📿','⭐'][i]}<small>Lv.${17-i%3}</small></div>`).join('');
+devourGrid.innerHTML=Array(10).fill(0).map((_,i)=>`<div class="slot">${['👑','🪽','👢','👢','💍','🎗️','🧤','🧤','🗡️','👢'][i]}<small>${i%2?5:1} Tier</small></div>`).join('');
+function fmt(n){return n>=1e6?(n/1e6).toFixed(3)+'M':(n/1e3).toFixed(2)+'K'}
+function save(){localStorage.setItem('slayerFULL',JSON.stringify(S));render()}
+function render(){gold.innerText=fmt(S.gold);lv.innerText=S.lv;nextLv.innerText=S.lv+4;stage.innerText=S.stage;reb.innerText=S.reb;skillLv.innerText=S.skill;atk.innerText=S.atk;wolf.innerText=S.wolf;document.querySelectorAll('.pow').forEach(e=>e.innerText=fmt(S.power))}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function sub(id){['skillMain','antique','emblem','insc'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+function famTab(id){['famMain','relic','totem','assist'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+function forgeTab(id){['refine','gems','bag','devour'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+function setElem(e){cur=e;document.querySelectorAll('.elem button').forEach(b=>b.classList.remove('on'));document.getElementById('e-'+e).classList.add('on');let d=DATA[e];S.star=d.star;
+famEmoji.innerText=d.emoji;famName.innerText=d.name;famPow.innerText=d.pow;famStar.innerText=d.star;elemLv.innerHTML=d.lv+'<br>☠️ Bond 📖 Biography 👑 Divinity ✅ Deployed';
+relicEmoji.innerText=d.emoji;relicPow.innerText=d.relicPow;relicName.innerText=d.relicName;relicDesc.innerText=d.relicDesc;
+totemEmoji.innerText=d.totem;totemName.innerText=d.totemName;totemPow.innerText=d.totemPow;
+famCards.innerHTML=d.cards.map(c=>`<div class="fcard"><b>${c}</b>SSS ⭐1</div>`).join('');
+totemSlots.innerHTML=['I','II','III','IV','V','VI','VII','VIII','IX','X'].map((n,i)=>`<div class="slot">${d.totem}<small>${n} ⭐${4+i%4}</small></div>`).join('')}
+function up(n){S.power=Math.floor(S.power*1.16);S.atk+=709;alert(n+' berjaya! Power '+fmt(S.power));save()}
+function upSkill(x=1){S.skill+=x;up('Demon Cyclone Slash Lv.'+S.skill)}
+function rebirth(){S.reb++;S.power*=2;alert('Rebirth '+S.reb+' Power x2');save()}
+function starUp(){S.star++;famStar.innerText=S.star;alert(DATA[cur].name+' ⭐'+S.star);save()}
+function wolfUp(){S.wolf++;up('Frostlight Direwolf Lv.'+S.wolf)}
+function summon(){S.power=Math.floor(S.power*1.25);summonLog.innerHTML='<div class="card">SSS 🐲 Dragon<br>SSS 🦅 Frost Eagle<br>SS 🦁 Golden Lion<br>SSS ☀️ Amaterasu Shard x80</div>';save()}
+function redeem(){alert(document.getElementById('code').value=='PRIVATE999'?'Diamond 99999 claimed!':'Code salah, cuba PRIVATE999')}
+function reward(){S.gold+=500000;alert('Obtain Gold x1228 EXP x32749 Diamond x110');save()}
+function skill(){slash=15;hit(S.power/80,true)}
+function hit(d,crit){enemy.hp-=d;damages.push({x:290,y:230,t:fmt(d),life:42,crit});if(enemy.hp<=0){S.stage++;S.gold+=200000;if(S.stage%3==0)S.lv++;enemy.hp=enemy.max=S.stage*20000;enemy.x=620;save()}}
+let ctx=document.getElementById('g').getContext('2d');setElem('fire');render();
+setInterval(()=>{frame++;if(enemy.x>330)enemy.x-=4;else if(frame%26==0){slash=8;hit(S.power/100,Math.random()<.25)}if(slash>0)slash--;
+ctx.clearRect(0,0,500,500);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=7;
+for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(250,210,45+i*42,frame/40+i,frame/40+i+4);ctx.stroke()}
+ctx.fillStyle='#3d2b5c';ctx.fillRect(0,360,500,140);
+ctx.font='70px serif';ctx.fillText('🪽',95,390);ctx.fillText('🪽',230,390);
+ctx.font='88px serif';ctx.fillText('🧑‍🎤',155,410);
+ctx.font='44px serif';ctx.fillText('🐲',55,435);ctx.fillText('⚔️',245,370);
+ctx.font='92px serif';ctx.fillText('👹',enemy.x,420);
+if(slash>0){ctx.strokeStyle='gold';ctx.lineWidth=10;ctx.beginPath();ctx.arc(315,340,85,-1,1);ctx.stroke()}
+damages=damages.filter(d=>d.life>0);damages.forEach(d=>{d.y-=2;d.life--;ctx.font='bold 34px monospace';ctx.fillStyle=d.crit?'yellow':'white';ctx.fillText(d.t,d.x,d.y)});
+},16);
+</script></body></html>
